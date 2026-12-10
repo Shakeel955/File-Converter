@@ -1,0 +1,32 @@
+[project]
+name = "file-converter-backend"
+version = "1.0.0"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "BLE", "N", "SIM", "RUF"]
+ignore = ["S101", "S603", "S607", "S311", "RUF001", "RUF002", "RUF003", "SIM105", "SIM108", "B008", "N818", "S110", "RUF012", "SIM112"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "BLE", "N"]
+# Declarative tables are easier to review on one line each.
+"app/registry.py" = ["E501"]
+"app/tools.py" = ["E501"]
+
+[tool.mypy]
+plugins = ["pydantic.mypy"]
+python_version = "3.12"
+ignore_missing_imports = true
+warn_unused_ignores = false
+check_untyped_defs = true
+exclude = ["tests/", ".venv/"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning"]
+markers = ["slow: long-running conversion matrix tests"]

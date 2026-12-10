@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+/* Design tokens from SRS Appendix D.1 */
+@theme {
+  --color-brand-50: #f3f0ff;
+  --color-brand-100: #e7e0ff;
+  --color-brand-200: #cfc2ff;
+  --color-brand-500: #6d4cf0;
+  --color-brand-600: #5b35e8;
+  --color-brand-700: #4522c8;
+  --color-brand-800: #361aa0;
+  --color-page: #fafafe;
+  --color-surface: #ffffff;
+  --color-ink: #17172b;
+  --color-muted: #62627a;
+  --color-line: #e6e4f0;
+  --color-success: #168a55;
+  --color-success-50: #e8f6ef;
+  --color-warning: #b7791f;
+  --color-warning-50: #fdf5e6;
+  --color-danger: #c43d4d;
+  --color-danger-50: #fcebed;
+  --color-warning-ink: #7a4f12; /* warning text on light surfaces */
+  --color-canvas: #eceaf4; /* backdrop behind document pages in the editors */
+  --color-hero: #e7e0ff; /* top glow of the home page */
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  --shadow-card: 0 1px 2px rgb(23 23 43 / 0.04), 0 4px 16px rgb(23 23 43 / 0.06);
+  --shadow-lift: 0 2px 4px rgb(23 23 43 / 0.06), 0 12px 32px rgb(91 53 232 / 0.12);
+}
+
+/* Optional dark theme: <html data-theme="dark">, chosen with the header toggle. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-page: #0f0f19;
+  --color-surface: #191926;
+  --color-ink: #ececf4;
+  --color-muted: #a3a3ba;
+  --color-line: #2d2c42;
+  --color-canvas: #24233a;
+  --color-hero: #2a2150;
+  --color-brand-50: #221d3d;
+  --color-brand-100: #2c2552;
+  --color-brand-200: #41377a;
+  --color-brand-500: #8b70ff;
+  --color-brand-600: #6d4cf0;
+  --color-brand-700: #b8a8ff;
+  --color-brand-800: #d4caff;
+  --color-success: #45cf8f;
+  --color-success-50: #11291e;
+  --color-warning: #e3aa4c;
+  --color-warning-50: #2c2213;
+  --color-warning-ink: #efc985;
+  --color-danger: #f27a89;
+  --color-danger-50: #2e161c;
+  /* category tints used by icons and format badges */
+  --color-rose-50: #3a1a25;
+  --color-rose-700: #fda4b8;
+  --color-emerald-50: #11302a;
+  --color-emerald-700: #6ee7b7;
+  --color-amber-50: #33260f;
+  --color-amber-800: #fcd34d;
+  --color-violet-50: #2a1f45;
+  --color-violet-700: #c4b5fd;
+  --color-green-50: #13301d;
+  --color-green-800: #86efac;
+  --color-orange-50: #36210f;
+  --color-orange-700: #fdba74;
+  --color-sky-50: #10283a;
+  --color-sky-800: #7dd3fc;
+  --color-indigo-50: #1e2147;
+  --color-indigo-700: #a5b4fc;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px rgb(0 0 0 / 0.25);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.3), 0 12px 32px rgb(0 0 0 / 0.35);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Visible keyboard focus everywhere (WCAG 2.4.7) */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--color-brand-600);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition
+    disabled:cursor-not-allowed disabled:opacity-50 select-none;
+}
+@utility btn-primary {
+  @apply btn bg-brand-600 text-white shadow-sm hover:bg-brand-700 active:bg-brand-800 dark:hover:bg-brand-500 dark:active:bg-brand-500;
+}
+@utility btn-secondary {
+  @apply btn border border-line bg-surface text-ink hover:border-brand-200 hover:bg-brand-50 active:bg-brand-100;
+}
+@utility btn-ghost {
+  @apply btn text-muted hover:bg-brand-50 hover:text-brand-700;
+}
+@utility btn-danger {
+  @apply btn border border-danger/30 bg-surface text-danger hover:bg-danger-50;
+}
+@utility card {
+  @apply rounded-2xl border border-line bg-surface shadow-[var(--shadow-card)];
+}
+@utility field {
+  @apply w-full rounded-xl border border-line bg-surface px-3 py-2 text-sm text-ink placeholder:text-muted/70
+    focus:border-brand-600;
+}
+@utility field-label {
+  @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-muted;
+}
+@utility container-page {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+}
+
+@keyframes indeterminate {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(250%); }
+}
+.progress-indeterminate {
+  animation: indeterminate 1.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .progress-indeterminate { animation-duration: 4s; }
+  * { scroll-behavior: auto !important; }
+}
+
+.checkerboard {
+  background-color: #fff;
+  background-image:
+    linear-gradient(45deg, #eeeef5 25%, transparent 25%),
+    linear-gradient(-45deg, #eeeef5 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #eeeef5 75%),
+    linear-gradient(-45deg, transparent 75%, #eeeef5 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+}

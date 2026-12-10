@@ -1,0 +1,15 @@
+{
+  "name": "file-converter-project",
+  "private": true,
+  "description": "Root helper scripts. The Next.js app lives in ./frontend and the FastAPI app in ./backend.",
+  "scripts": {
+    "dev": "powershell -NoProfile -ExecutionPolicy Bypass -File dev.ps1",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "cd backend && .venv\\Scripts\\python.exe -m uvicorn app.main:app --reload --port 8000",
+    "setup:frontend": "npm --prefix frontend install",
+    "setup:backend": "cd backend && py -3.12 -m venv .venv && .venv\\Scripts\\python.exe -m pip install -r requirements-dev.txt",
+    "build": "npm --prefix frontend run build",
+    "test:frontend": "npm --prefix frontend test",
+    "test:backend": "cd backend && .venv\\Scripts\\python.exe -m pytest -m \"not slow\""
+  }
+}
