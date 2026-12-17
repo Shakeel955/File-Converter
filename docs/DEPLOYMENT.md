@@ -38,6 +38,20 @@ node .next/standalone/server.js     # after copying .next/static and public into
 
 Run both under systemd (or similar) with a dedicated unprivileged user.
 
+## Option C — Vercel (demo / small files)
+
+`vercel.json` deploys both parts as one project: the Next.js app, and the
+backend as a container (`backend/Dockerfile.vercel`) behind `/api`. Set the
+project environment variable `PORT=8000`, then run `vercel deploy --prod`.
+
+* Files are limited to 4 MB because Vercel rejects request bodies over 4.5 MB.
+* Jobs live in the memory of one instance. If Vercel starts a second instance or
+  recycles an idle one, a job or PDF session can be lost ("not found").
+* `FC_JOB_POLL_WAIT_SECONDS` keeps a request open while a job runs so that the
+  instance is not paused.
+
+Use Option A or B for large files or real traffic.
+
 ## Reverse proxy and HTTPS
 
 Terminate TLS in a reverse proxy (Caddy, nginx, a cloud load balancer). Required

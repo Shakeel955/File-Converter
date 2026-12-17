@@ -10,6 +10,12 @@ export const SITE_NAME = process.env.NEXT_PUBLIC_SITE_NAME || "File Converter";
 /** Base URL of the FastAPI backend. Empty string = same origin (behind a reverse proxy). */
 export const API_BASE = trimSlash(process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000");
 
+/** Per-file limit shown in help texts; keep in sync with the backend FC_MAX_UPLOAD_MB. */
+export const MAX_UPLOAD_MB = Number(process.env.NEXT_PUBLIC_MAX_UPLOAD_MB) || 100;
+
+/** Files converted at the same time per visitor. Use 1 where parallel jobs may reach different backend instances (Vercel). */
+export const CLIENT_CONCURRENCY = Number(process.env.NEXT_PUBLIC_CLIENT_CONCURRENCY) || 2;
+
 export type AdsProvider = "none" | "adsense";
 
 const provider = (process.env.NEXT_PUBLIC_ADS_PROVIDER || "none").toLowerCase();

@@ -38,6 +38,9 @@ class Settings(BaseSettings):
     # Processing limits
     max_concurrent_jobs: int = Field(2, ge=1, le=64)
     max_queued_jobs: int = Field(20, ge=1, le=10_000)
+    # Hold status requests of unfinished jobs open for up to this long. Needed on
+    # request-driven hosts (Vercel), which may pause an instance with no open request.
+    job_poll_wait_seconds: int = Field(0, ge=0, le=60)
     timeout_default_seconds: int = Field(120, ge=5)
     timeout_office_seconds: int = Field(240, ge=10)
     timeout_media_seconds: int = Field(900, ge=10)

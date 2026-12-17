@@ -1,4 +1,5 @@
 import { ChevronDown } from "lucide-react";
+import { MAX_UPLOAD_MB } from "@/lib/config";
 
 export interface FaqItem {
   q: string;
@@ -16,7 +17,7 @@ export const HOME_FAQ: FaqItem[] = [
   },
   {
     q: "What is the maximum file size?",
-    a: "Each file can be up to 100 MB. Very long videos or very large documents may also hit processing time limits.",
+    a: `Each file can be up to ${MAX_UPLOAD_MB} MB. Very long videos or very large documents may also hit processing time limits.`,
   },
   {
     q: "Which conversions are supported?",

@@ -1,0 +1,47 @@
+# Backend image for Vercel's Container Runtime (see docs/DEPLOYMENT.md, Option C).
+# Includes every engine, plus limits that fit Vercel Functions on the Hobby plan.
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+      ffmpeg \
+      libreoffice-writer libreoffice-calc libreoffice-impress \
+      tesseract-ocr tesseract-ocr-eng \
+      p7zip-full calibre \
+      fonts-dejavu fonts-liberation fonts-noto-core \
+ && rm -rf /var/lib/apt/lists/*
+
+# Auto captions: library and model are baked in, nothing is downloaded at runtime.
+RUN pip install --target /opt/whisper/libs faster-whisper==1.2.1 \
+ && PYTHONPATH=/opt/whisper/libs HF_HOME=/tmp/hf python -c "from huggingface_hub import snapshot_download as d; d('Systran/faster-whisper-base', cache_dir='/opt/whisper/models')" \
+ && rm -rf /tmp/hf && chmod -R a+rX /opt/whisper
+
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+COPY app ./app
+
+# Vercel: 4.5 MB request bodies, 300 s per request, 1 vCPU / 2 GB RAM.
+ENV FC_ENVIRONMENT=production \
+    FC_TEMP_DIR=/tmp/fileconverter-jobs \
+    FC_TRUST_PROXY_HEADERS=true \
+    FC_MAX_UPLOAD_MB=4 \
+    FC_MAX_ARCHIVE_INPUT_TOTAL_MB=4 \
+    FC_MAX_CONCURRENT_JOBS=1 \
+    FC_MAX_OUTPUT_MB=100 \
+    FC_MAX_EXTRACT_TOTAL_MB=100 \
+    FC_TIMEOUT_MEDIA_SECONDS=280 \
+    FC_JOB_POLL_WAIT_SECONDS=20 \
+    FC_WHISPER_LIBS_DIR=/opt/whisper/libs \
+    FC_WHISPER_MODEL_DIR=/opt/whisper/models \
+    FC_WHISPER_MODEL=base
+
+RUN useradd --create-home --uid 10001 appuser
+USER appuser
+
+# PORT is set to 8000 in the Vercel project settings.
+CMD ["sh", "-c", "exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --workers 1"]

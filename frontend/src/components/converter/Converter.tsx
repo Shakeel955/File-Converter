@@ -23,6 +23,7 @@ import {
   type Job,
   type Operation,
 } from "@/lib/api";
+import { CLIENT_CONCURRENCY } from "@/lib/config";
 import { acceptAttr, detectFile, formatBytes, formatLabel, isDangerousName, opSources } from "@/lib/files";
 import { useCapabilities } from "../CapabilitiesProvider";
 import { Notice, ProgressBar, ServiceStatus, Spinner } from "../ui";
@@ -57,7 +58,6 @@ interface Item {
 }
 
 const ACTIVE: Status[] = ["uploading", "queued", "processing", "finalizing"];
-const CLIENT_CONCURRENCY = 2;
 
 export const STATUS_TEXT: Record<Status, string> = {
   ready: "Ready",

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SITE_NAME } from "@/lib/config";
+import { MAX_UPLOAD_MB, SITE_NAME } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "Terms of use",
@@ -48,7 +48,7 @@ export default function TermsPage() {
               Conversions are not guaranteed to be lossless: fonts, layout, formulas, animations, metadata or embedded
               media may change. PDF text replacement and OCR are best-effort features with documented limits.
             </li>
-            <li>Files are limited to 100 MB each, and processing time, pages and media duration are limited.</li>
+            <li>Files are limited to {MAX_UPLOAD_MB} MB each, and processing time, pages and media duration are limited.</li>
           </ul>
         </section>
         <section>

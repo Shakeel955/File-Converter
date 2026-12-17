@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Faq, type FaqItem } from "@/components/Faq";
 import { AdSlot } from "@/components/layout/AdSlot";
 import { PageShell } from "@/components/layout/PageShell";
+import { MAX_UPLOAD_MB } from "@/lib/config";
 import { RetentionFacts, SupportedMatrix } from "@/components/SupportedMatrix";
 
 export const metadata: Metadata = {
@@ -38,7 +39,7 @@ const HOW_TO: FaqItem[] = [
 ];
 
 const ERRORS: FaqItem[] = [
-  { q: "“This file is larger than the 100 MB limit”", a: "Each file can be at most 100 MB. Compress or split the file, or choose a shorter video." },
+  { q: `“This file is larger than the ${MAX_UPLOAD_MB} MB limit”`, a: `Each file can be at most ${MAX_UPLOAD_MB} MB. Compress or split the file, or choose a shorter video.` },
   { q: "“The selected input/output combination is not currently supported”", a: "Only the pairs listed below are supported. Try a different target format, or convert in two steps (e.g. XLS → XLSX → CSV)." },
   { q: "“The file content does not match its extension”", a: "The file was probably renamed. Give it the extension matching its real type (shown as “detected”) or export it again from the original program." },
   { q: "“The file could not be read” / “appears to be damaged”", a: "The file may be corrupt, truncated, password-protected or use an unusual variant. Open it in its original program and save/export it again." },

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import time
 import zipfile
 from typing import Any
 
@@ -120,7 +121,11 @@ async def create_job(request: Request) -> JSONResponse:
 
 @router.get("/jobs/{job_id}")
 async def job_status(job_id: str, request: Request) -> JSONResponse:
-    job = state(request).manager.get(job_id)
+    st = state(request)
+    job = st.manager.get(job_id)
+    deadline = time.monotonic() + st.settings.job_poll_wait_seconds
+    while job.active and time.monotonic() < deadline and not await request.is_disconnected():
+        await asyncio.sleep(0.2)
     return JSONResponse(job.public(), headers=NO_STORE)
 
 
